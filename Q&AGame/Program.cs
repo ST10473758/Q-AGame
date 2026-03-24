@@ -37,6 +37,37 @@ namespace Q_AGame
                 Console.WriteLine("Error loading sound files: " + ex.Message);
             }
 
+            // Title
+            Console.WriteLine("=================================");
+            Console.WriteLine("     GENERAL KNOWLEDGE QUIZ      ");
+            Console.WriteLine("=================================\n");
+
+            Console.WriteLine("Answer the following questions:\n");
+
+            // Loop through questions
+            foreach (var item in quiz)
+            {
+                Console.WriteLine(item.Key);
+                Console.Write("Your answer: ");
+                string userAnswer = Console.ReadLine().ToLower().Trim();
+
+                if (userAnswer == item.Value)
+                {
+                    Console.WriteLine("Correct!\n");
+                    correctSound.Play(); // instant (preloaded)
+                    score++;
+                }
+                else
+                {
+                    Console.WriteLine("Incorrect!");
+                    Console.WriteLine("Correct answer: " + item.Value + "\n");
+                    wrongSound.Play(); // instant (preloaded)
+                }
+
+                Console.WriteLine("Current Score: " + score + "\n");
+            }
+
+            
         }
     }
 }
