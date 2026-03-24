@@ -66,8 +66,16 @@ namespace Q_AGame
 
                 Console.WriteLine("Current Score: " + score + "\n");
             }
+            // End of game
+            Console.WriteLine("=================================");
+            Console.WriteLine("End of game!");
+            Console.WriteLine("Final Score: " + score + "/" + quiz.Count);
+            Console.WriteLine("=================================");
 
-            
+            endSound.Play();
+
+            Console.ReadLine();
+
         }
     }
 }
