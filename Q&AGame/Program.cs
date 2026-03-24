@@ -18,6 +18,25 @@ namespace Q_AGame
                 {"What color are bananas?", "yellow"}
             };
 
+            int score = 0;
+
+            // Sound players
+            SoundPlayer correctSound = new SoundPlayer("Correct.wav");
+            SoundPlayer wrongSound = new SoundPlayer("Wrong.wav");
+            SoundPlayer endSound = new SoundPlayer("EndGame.wav");
+
+            try
+            {
+                //  Preload sounds to remove delay
+                correctSound.Load();
+                wrongSound.Load();
+                endSound.Load();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error loading sound files: " + ex.Message);
+            }
+
         }
     }
 }
